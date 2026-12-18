@@ -1,5 +1,176 @@
-HATTO/
-│
-├── index.html
-├── red-cap.webp
-└── blue-cap.webp
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HATTO | Streetwear Caps</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;background:#101010;color:#fff}
+header{background:#080808;padding:22px 8%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;border-bottom:1px solid #292929}
+.logo{font-size:30px;font-weight:900;letter-spacing:4px;color:#fff}
+.logo span{color:#e63939}
+nav a{color:white;text-decoration:none;margin-left:22px;font-size:14px}
+nav a:hover{color:#e63939}
+.hero{min-height:520px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:50px 20px;background:linear-gradient(120deg,#171717,#310d0d)}
+.hero h1{font-size:clamp(55px,10vw,100px);font-weight:900;letter-spacing:8px}
+.hero h1 span{color:#e63939}
+.hero p{color:#ccc;font-size:18px;margin:20px 0 30px}
+.btn{display:inline-block;background:#e63939;color:white;padding:15px 28px;text-decoration:none;font-weight:bold;border-radius:4px}
+.btn:hover{background:#b91f1f}
+section{padding:75px 8%}
+.section-title{text-align:center;font-size:36px;margin-bottom:15px}
+.subtitle{text-align:center;color:#aaa;margin-bottom:45px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:25px}
+.product{background:#1b1b1b;padding:15px;border:1px solid #333;border-radius:8px;text-align:center}
+.product img{width:100%;height:240px;object-fit:contain;background:#fff;border-radius:5px}
+.product h3{margin:18px 0 8px;font-size:21px}
+.price{color:#e63939;font-size:20px;font-weight:bold;margin:10px}
+.product button{background:#e63939;color:white;border:0;padding:12px 20px;cursor:pointer;border-radius:4px;margin-top:8px}
+.product button:hover{background:#b91f1f}
+.about{background:#191919;text-align:center}
+.about p{max-width:750px;margin:20px auto;color:#ccc;line-height:1.8}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:35px}
+.info{background:#202020;padding:25px;border-radius:6px;border:1px solid #333}
+.info h3{color:#e63939;margin-bottom:12px}
+.info p{color:#ccc;line-height:1.6}
+.team{text-align:center}
+footer{background:#080808;text-align:center;padding:30px;color:#888}
+.cart{color:#e63939;font-weight:bold}
+@media(max-width:700px){header{flex-direction:column;gap:15px}nav a{margin:0 7px;font-size:12px}section{padding:55px 6%}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">HAT<span>TO</span></div>
+  <nav>
+    <a href="#home">HOME</a>
+    <a href="#shop">SHOP</a>
+    <a href="#about">ABOUT</a>
+    <a href="#business">BUSINESS</a>
+    <a href="#team">TEAM</a>
+    <a href="#contact">CONTACT</a>
+  </nav>
+  <div class="cart">CART: <span id="cart">0</span></div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <h1>HAT<span>TO</span></h1>
+  <p>Stand out. Be different. Wear HATTO.</p>
+  <a class="btn" href="#shop">EXPLORE COLLECTION</a>
+</section>
+
+<section id="shop">
+  <h2 class="section-title">OUR COLLECTION</h2>
+  <p class="subtitle">Find your colour. Find your style.</p>
+  <div class="products">
+
+    <article class="product">
+      <img src="0bc4c977-9f9c-4c31-9925-6cefd63abef2.png" alt="Red HATTO cap">
+      <h3>HATTO RED</h3>
+      <p>Bold red streetwear cap.</p>
+      <div class="price">€24.99</div>
+      <button onclick="addToCart()">ADD TO CART</button>
+    </article>
+
+    <article class="product">
+      <img src="0878afba-d7a6-497f-a904-6128bbdb1e0e.png" alt="Blue HATTO cap">
+      <h3>HATTO BLUE</h3>
+      <p>Classic blue streetwear cap.</p>
+      <div class="price">€24.99</div>
+      <button onclick="addToCart()">ADD TO CART</button>
+    </article>
+
+    <article class="product">
+      <img src="568c612b-927b-4bc0-80b9-cbe0a02cfcfc.png" alt="White HATTO cap">
+      <h3>HATTO WHITE</h3>
+      <p>Clean and minimalist style.</p>
+      <div class="price">€24.99</div>
+      <button onclick="addToCart()">ADD TO CART</button>
+    </article>
+
+    <article class="product">
+      <img src="0c1b507a-27ab-4e4c-bd8c-73cc1336574f.png" alt="Black HATTO cap">
+      <h3>HATTO BLACK</h3>
+      <p>Simple, dark and timeless.</p>
+      <div class="price">€24.99</div>
+      <button onclick="addToCart()">ADD TO CART</button>
+    </article>
+
+  </div>
+</section>
+
+<section class="about" id="about">
+  <h2 class="section-title">ABOUT HATTO</h2>
+  <p>HATTO is a streetwear brand focused on stylish and modern caps. Our goal is to offer products that help people express their personality and feel confident. We believe that fashion is a way to show who you are.</p>
+</section>
+
+<section id="business">
+  <h2 class="section-title">OUR BUSINESS PLAN</h2>
+  <p class="subtitle">How our business works</p>
+  <div class="info-grid">
+    <div class="info">
+      <h3>PRODUCT</h3>
+      <p>We sell modern caps in four colours: red, blue, white and black.</p>
+    </div>
+    <div class="info">
+      <h3>PRICE</h3>
+      <p>Our estimated selling price is €24.99 per cap.</p>
+    </div>
+    <div class="info">
+      <h3>COSTS</h3>
+      <p>Estimated production cost: €10 per cap.</p>
+    </div>
+    <div class="info">
+      <h3>PROFIT</h3>
+      <p>Estimated gross profit: €14.99 per cap, before other expenses.</p>
+    </div>
+    <div class="info">
+      <h3>MARKETING</h3>
+      <p>We promote HATTO through social media, online advertising and our website.</p>
+    </div>
+    <div class="info">
+      <h3>TARGET MARKET</h3>
+      <p>Young people and anyone interested in streetwear and casual fashion.</p>
+    </div>
+  </div>
+</section>
+
+<section class="team" id="team">
+  <h2 class="section-title">OUR TEAM</h2>
+  <p class="subtitle">Five people. One brand.</p>
+  <div class="info-grid">
+    <div class="info"><h3>CEO</h3><p>Leads the company and makes important decisions.</p></div>
+    <div class="info"><h3>MARKETING DIRECTOR</h3><p>Manages advertising and social media.</p></div>
+    <div class="info"><h3>FINANCIAL MANAGER</h3><p>Controls the budget, costs and profits.</p></div>
+    <div class="info"><h3>DESIGNER</h3><p>Creates the cap designs and brand identity.</p></div>
+    <div class="info"><h3>WEB DEVELOPER</h3><p>Builds and manages the online store.</p></div>
+  </div>
+</section>
+
+<section class="about" id="contact">
+  <h2 class="section-title">CONTACT US</h2>
+  <p>Want to know more about HATTO? Follow our brand and stay updated with our latest collection.</p>
+  <a class="btn" href="mailto:hatto@example.com">CONTACT HATTO</a>
+</section>
+</main>
+
+<footer>
+  <p>© 2026 HATTO. ALL RIGHTS RESERVED.</p>
+  <p>Stand out. Be different.</p>
+</footer>
+
+<script>
+let cartCount = 0;
+function addToCart(){
+  cartCount++;
+  document.getElementById("cart").textContent = cartCount;
+}
+</script>
+
+</body>
+</html>
